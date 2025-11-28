@@ -1,0 +1,2280 @@
+Department of Software Engineering
+Practical Workbook
+Artificial Intelligence & Expert Systems
+CT-361
+DEPARTMENT OF SOFTWARE ENGINEERING, NED UNIVERSITY OF ENGINEERING & TECHNOLOGY
+Name:
+Seat #:
+Batch:
+Semester:
+Year:
+Department of Software Engineering
+Practical Workbook
+Artificial Intelligence & Expert Systems
+CT-361
+Prepared By
+Shumaila Ashfaq
+Assistant Professor
+Approved By
+Prof. Dr. Shehnila Zardari
+Chairperson
+DEPARTMENT OF SOFTWARE ENGINEERING, NED UNIVERSITY OF ENGINEERING & TECHNOLOGY
+Department of Software Engineering
+3
+Contents
+Lab
+# Lab Objects Page # Rubric
+s
+Signatu
+re
+1.
+2.
+3.
+4.
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+Implement basic logic gates (AND, OR, NOT, XOR) using Python 6
+Build a simple neural network from scratch using NumPy. 08
+Preprocess data using scaling, encoding, and train-test split for neural
+networks. 15
+Implement forward and backward propagation algorithms in a neural
+network 19
+Design a neural network using Keras/TensorFlow for classification tasks.
+25
+Apply basic image processing operations (grayscale, edge detection) in
+MATLAB. 30
+Use OpenCV to perform real-time image processing and feature extraction.
+34
+Integrating Concepts from Previous Labs 38
+Develop a working computer vision application (e.g., face/object detection).
+40
+Represent knowledge using frames and inheritance in expert systems. 44
+Implement logic where data inputs trigger specific actions or decisions. 48
+Define rules and process user questions using Flex-based pattern matching.
+52
+Understand the structure and function of a Flex program for lexical analysis.
+56
+Design and deploy a real-time ML application to solve a practical problem.
+60
+Final Lab 65
+OEL
+CEP
+Department of Software Engineering
+4
+LAB SESSION 01
+Implement basic logic gates (AND, OR, NOT, XOR) using Python
+or MATLAB.
+THEORY
+Logic gates are the foundation of digital electronics and computer science. They operate on
+binary data (0s and 1s) and form the basis of all digital circuits, processors, and decision-
+making systems. A logic gate performs a specific logical operation on one or more binary inputs
+to produce a single binary output.
+The basic logic gates used in computation include:
+ AND Gate: Produces an output of 1 only when both inputs are 1. Otherwise, the output
+is 0.
+ OR Gate: Produces an output of 1 when at least one input is 1.
+ NOT Gate: Works on a single input and inverts its value (0 becomes 1, and 1 becomes
+0).
+ XOR (Exclusive OR) Gate: Produces an output of 1 when the two inputs are different,
+and 0 when they are the same.
+These gates are represented mathematically using Boolean algebra. For example:
+ AND → A·B
+ OR → A + B
+ NOT → Ā
+ XOR → A ⊕ B
+Although physical logic gates are made from transistors in hardware, we can simulate them in
+Python using operators (&, |, ^) or arithmetic expressions. This simulation demonstrates how
+hardware-level decision-making can be represented at the software level.In Artificial
+Intelligence, logical operations form the basis of knowledge representation, reasoning, and
+decision-making systems. Expert systems, for example, rely on logical rules to infer
+conclusions from facts. Similarly, neural networks can be seen as an approximation of logical
+functions where combinations of weights and activation functions replicate Boolean behavior.
+Understanding and implementing logic gates in code helps students develop intuition about
+how computers "think" at the most fundamental level. This lab lays the foundation for
+transitioning from symbolic AI (rule-based logic) to connectionist AI (neural networks).
+Procedure
+1. Software and Tools:
+o Python 3.x
+o Any IDE such as Jupyter Notebook, PyCharm, or VS Code
+Department of Software Engineering
+5
+2. Steps:
+a. Open a Python environment and create a new file or notebook.
+b. Define functions for each gate. For example:
+def AND(a, b):
+return a & b
+def OR(a, b):
+return a | b
+def NOT(a):
+return 1 - a # since only 0 and 1
+def XOR(a, b):
+return a ^ b
+c. Generate all possible input combinations (0,1) for two-input gates and apply them
+to the functions:
+inputs = [0, 1]
+for i in inputs:
+for j in inputs:
+print(f"AND({i},{j}) = {AND(i,j)}")
+print(f"OR({i},{j}) = {OR(i,j)}")
+print(f"XOR({i},{j}) = {XOR(i,j)}")
+print(f"NOT({i}) = {NOT(i)}")
+d. Observe the output and verify truth tables:
+o AND Gate Truth Table:
+A B Output
+0 0 0
+0 1 0
+1 0 0
+1 1 1
+o OR Gate Truth Table:
+A B Output
+0 0 0
+0 1 1
+1 0 1
+1 1 1
+Department of Software Engineering
+6
+o NOT Gate Truth Table:
+A Output
+0 1
+1 0
+o XOR Gate Truth Table:
+A B Output
+0 0 0
+0 1 1
+1 0 1
+1 1 0
+e. Enhancement (Optional): Use Python’s built-in Boolean operators instead of
+bitwise operators to verify the same functionality:
+def AND_bool(a, b): return a and b
+def OR_bool(a, b): return a or b
+def NOT_bool(a): return not a
+def XOR_bool(a, b): return (a and not b) or (not a and b)
+The Python implementation produced outputs consistent with the standard truth tables,
+confirming that logic gates can be modeled directly in code.
+Exercises:
+1. Implement NAND and NOR gates using the existing AND and OR functions.
+2. Write a function to simulate a half-adder using XOR and AND gates
+Department of Software Engineering
+7
+3. Extend the XOR gate to handle multi-input (odd parity) logic
+Department of Software Engineering
+8
+LAB SESSION 02
+Build a simple neural network from scratch using NumPy.
+THEORY
+Introduction to Neural Networks
+A neural network is a computational system inspired by the biological neurons in the human
+brain. It is designed to learn patterns from data and make intelligent decisions, such as
+classifying images, predicting trends, or recognizing speech. At a high level, a neural network
+processes input data through multiple layers of artificial neurons, each transforming the data in
+a specific way. These transformations are governed by internal parameters—weights and
+biases—that the network adjusts during training to improve its performance.
+The network consists of three main types of layers: an input layer that receives the raw data,
+one or more hidden layers that extract features and learn representations, and an output layer
+that produces the final result. Each neuron in a layer receives input from all neurons in the
+previous layer, multiplies them by corresponding weights, adds a bias, and applies an activation
+function to produce an output. This output is then passed to the next layer. The strength of
+neural networks lies in their ability to model complex, nonlinear relationships by stacking such
+transformations.
+Role of Activation Functions
+Without activation functions, a neural network would simply be a sequence of linear
+operations, limiting it to learning only linear relationships. To overcome this, activation
+functions introduce nonlinearity into the model. Common choices include the ReLU (Rectified
+Linear Unit) function, which outputs the input directly if it is positive and zero otherwise, and
+the sigmoid function, which squashes the output into a range between 0 and 1. These functions
+allow the network to learn intricate patterns such as curves, boundaries, and hierarchical
+features in data.
+Learning Through Backpropagation
+The key to training a neural network is a process called backpropagation. After the network
+makes a prediction during the forward pass, the difference between the predicted output and
+the true label is measured using a loss function. The goal is to minimize this loss by adjusting
+the weights and biases across the network.
+Backpropagation works by calculating how much each parameter contributed to the final error.
+Starting from the output layer, it computes the gradient of the loss with respect to each weight
+and bias by applying the chain rule of calculus. These gradients indicate both the direction and
+magnitude of change needed to reduce the error. For example, if increasing a particular weight
+increases the loss, the algorithm will decrease that weight instead.
+This backward flow of error signals allows the network to fine-tune parameters layer by layer,
+even in deep architectures with many hidden layers. Once gradients are computed, an
+optimization method like gradient descent updates the parameters by moving them slightly in
+Department of Software Engineering
+9
+the opposite direction of the gradient. The size of this step is controlled by the learning rate—
+a hyperparameter that balances speed and stability in learning.
+Iterative Training and Generalization
+Training a neural network is an iterative process. Over many cycles (called epochs), the model
+sees the data repeatedly, gradually improving its predictions. With enough data and appropriate
+architecture, the network begins to generalize—meaning it performs well not just on seen
+examples but also on new, unseen inputs. This ability to generalize is what makes neural
+networks powerful tools in real-world applications.
+Even a simple network with just one hidden layer can approximate a wide variety of functions,
+provided it has enough neurons. This property, known as the universal approximation theorem,
+highlights the flexibility of neural networks. However, successful training depends on careful
+design choices, including initialization of weights, selection of activation functions, tuning of
+the learning rate, and proper handling of overfitting.
+Procedure
+Setting Up the Environment
+We use only NumPy for numerical operations, ensuring clarity and simplicity. First, we import
+NumPy and set a random seed for reproducibility. This ensures that results remain consistent
+across runs, which is helpful during debugging and learning.
+Defining Activation and Loss Functions
+We implement common activation functions: ReLU for the hidden layer and sigmoid for the
+output layer. ReLU helps the network learn faster and avoids vanishing gradients in deeper
+layers, while sigmoid is suitable for binary outputs. We also define the mean squared error
+(MSE) as our loss function, which measures how far the predictions are from the true values.
+Building the Neural Network Class
+We create a class SimpleNN that encapsulates the structure and behavior of the network. The
+constructor initializes weights randomly and biases to zero. The size of the network—number
+of inputs, hidden units, and outputs—is specified at creation. A small learning rate controls
+the step size during updates.
+Forward Propagation
+In the forward method, input data flows through the network. First, it is transformed using the
+first weight matrix and bias, then passed through ReLU. The result becomes input to the
+second layer, where it is again transformed and passed through the sigmoid function to
+produce a final prediction between 0 and 1.
+Backward Propagation (Backpropagation)
+The backward method computes gradients layer by layer. Starting from the output, it calculates
+the error and propagates it backward. Using the derivatives of the activation functions and
+intermediate values saved during the forward pass, it computes gradients for weights and biases
+in both layers. These gradients reflect how each parameter affects the overall loss.
+Department of Software Engineering
+10
+`Parameter Updates
+After computing gradients, the update_params method adjusts the weights and biases in the
+opposite direction of the gradients. This nudges the network toward lower loss values. The
+learning rate scales the update to prevent overshooting.
+Training Loop
+The train method runs the forward pass, computes loss, performs backpropagation, and
+updates parameters for a specified number of epochs. It prints the loss every 100 epochs to
+monitor progress. The loss should generally decrease over time, indicating that the network is
+learning.
+Making Predictions
+The predict method runs the forward pass and applies a threshold (0.5) to convert continuous
+outputs into binary predictions (0 or 1). This is useful for classification tasks.
+Testing with XOR Problem
+We test the network on the XOR problem—a classic nonlinear dataset where output is 1 only
+when inputs differ. A linear model cannot solve this, but a neural network with a hidden layer
+can. We create a small dataset, train the network, and print predictions alongside true labels
+to evaluate performance.
+Code:
+import numpy as np
+# Reproducibility
+np.random.seed(42)
+# Activation functions
+def sigmoid(z):
+z = np.clip(z, -500, 500) # Prevent overflow
+return 1 / (1 + np.exp(-z))
+def sigmoid_derivative(a):
+return a * (1 - a)
+def relu(z):
+return np.maximum(0, z)
+def relu_derivative(a):
+return (a > 0).astype(float)
+# Loss function
+def mse_loss(y_true, y_pred):
+return np.mean((y_true - y_pred) ** 2)
+# Neural Network Class
+class SimpleNN:
+def __init__(self, input_size, hidden_size, output_size, learning_rate=0.1):
+self.W1 = np.random.randn(input_size, hidden_size) * 0.5
+Department of Software Engineering
+11
+self.b1 = np.zeros((1, hidden_size))
+self.W2 = np.random.randn(hidden_size, output_size) * 0.5
+self.b2 = np.zeros((1, output_size))
+self.lr = learning_rate
+def forward(self, X):
+self.z1 = np.dot(X, self.W1) + self.b1
+self.a1 = relu(self.z1)
+self.z2 = np.dot(self.a1, self.W2) + self.b2
+self.a2 = sigmoid(self.z2)
+return self.a2
+def backward(self, X, y):
+m = X.shape[0]
+dz2 = (self.a2 - y) * sigmoid_derivative(self.a2) / m
+self.dW2 = np.dot(self.a1.T, dz2)
+self.db2 = np.sum(dz2, axis=0, keepdims=True)
+da1 = np.dot(dz2, self.W2.T)
+dz1 = da1 * relu_derivative(self.a1)
+self.dW1 = np.dot(X.T, dz1)
+self.db1 = np.sum(dz1, axis=0, keepdims=True)
+def update_params(self):
+self.W1 -= self.lr * self.dW1
+self.b1 -= self.lr * self.db1
+self.W2 -= self.lr * self.dW2
+self.b2 -= self.lr * self.db2
+def train(self, X, y, epochs):
+losses = []
+for i in range(epochs):
+pred = self.forward(X)
+loss = mse_loss(y, pred)
+losses.append(loss)
+self.backward(X, y)
+self.update_params()
+if i % 100 == 0:
+print(f"Epoch {i}, Loss: {loss:.6f}")
+return losses
+def predict(self, X):
+pred = self.forward(X)
+return (pred > 0.5).astype(int)
+# Example: XOR Problem
+if __name__ == "__main__":
+X = np.array([[0,0], [0,1], [1,0], [1,1]])
+y = np.array([[0], [1], [1], [0]])
+Department of Software Engineering
+12
+nn = SimpleNN(input_size=2, hidden_size=3, output_size=1, learning_rate=1.0)
+nn.train(X, y, epochs=1000)
+predictions = nn.predict(X)
+print("\nResults:")
+print("Input\t\tPredicted\tTrue")
+for x, pred, true in zip(X, predictions, y):
+print(f"{x}\t\t{pred[0]}\t\t{true[0]}")
+Exercise:
+1. Modify the network to use ReLU instead of sigmoid.
+2. Compute output for a 2-layer network with 3 neurons per layer.
+Department of Software Engineering
+13
+3. Visualize how changing weights affects output for fixed inputs.
+Department of Software Engineering
+14
+NED University of Engineering & Technology
+Department of Software Engineering
+Course Code and Title
+Criteria (5) (4) (3) (2) (1) (0)
+Tool Selection
+& Application
+Selects and
+applies
+most
+appropriate
+modern tool
+with
+precision.
+Correct
+tool
+selection;
+minor
+gaps in
+applicatio
+n.
+Adequate
+tool choice;
+some
+inaccuracy in
+use.
+Limited
+understandi
+ng of tool
+use.
+Incorrect or
+unsafe tool
+selection.
+No
+attempt.
+Operational
+Skill & Control
+Operates
+tool with
+high
+precision,
+stability,
+and control.
+Operates
+tool well;
+minor
+errors.
+Adequate
+control but
+occasional
+inaccuracy.
+Struggles
+with control
+and
+precision.
+Very poor
+handling;
+unsafe.
+No
+operatio
+n.
+Integration
+with
+Experiment/Ta
+sk
+Tool
+seamlessly
+integrated
+with task
+for optimal
+results.
+Well-
+integrated;
+minor
+adjustmen
+ts needed.
+Adequate
+integration
+but not
+smooth.
+Weak
+integration;
+tool use
+hinders task.
+Poor
+integration;
+ineffective.
+Not
+used.
+Data
+Acquisition &
+Accuracy
+Data
+precise,
+reliable,
+and
+properly
+documented
+.
+Data
+mostly
+accurate;
+small
+variations.
+Adequate
+data with
+noticeable
+inconsistenci
+es.
+Inaccurate
+or
+incomplete
+data.
+Very
+poor/unsafe
+data
+handling.
+No data.
+Professional
+Practice &
+Safety
+Demonstrat
+es
+professional
+precision,
+safety, and
+compliance.
+Mostly
+profession
+al and
+safe.
+Adequate
+safety; minor
+lapses.
+Frequent
+lapses;
+inconsistent.
+Unsafe and
+unprofession
+al.
+No
+practice
+shown.
+Weighted CLO
+Score
+Remarks and
+Signature
+Department of Software Engineering
+15
+LAB SESSION 03
+Preprocess data using scaling, encoding, and train-test split for
+neural networks.
+THEORY
+Why Preprocessing is Essential
+Neural networks are sensitive to the scale and format of input data. Raw data often contains features
+with vastly different ranges (e.g., age in tens vs. income in thousands), categorical labels (like "red",
+"blue"), and inconsistent distributions. Without proper preprocessing, the network may learn slowly,
+get stuck in poor solutions, or fail to converge altogether. Preprocessing transforms raw data into a
+clean, numerical, and standardized format that neural networks can efficiently learn from.
+Feature Scaling: Leveling the Playing Field
+Scaling ensures that all input features contribute equally to the learning process. If one feature has a
+much larger range than others, the network may focus disproportionately on it, leading to biased
+updates. Two common scaling methods are:
+Standardization (Z-score normalization):
+Transforms data to have zero mean and unit variance. This is useful when features follow a roughly
+normal distribution.
+Min-Max Scaling: Rescales data to a fixed range, typically [0, 1]. This is helpful when bounds are
+known and outliers are not extreme.
+Scaled inputs lead to smoother loss landscapes, faster convergence, and more stable training.
+Encoding Categorical Variables
+Neural networks can only process numerical data. Categorical variables (like "gender", "color", or
+"city") must be converted into numerical form. The most common method is one-hot encoding, which
+creates binary columns for each category. For example, a feature with three categories — "red", "green",
+"blue" — becomes three binary features. This avoids imposing artificial ordinal relationships (e.g., "red
+< green") that could mislead the model.
+Train-Test Split: Evaluating True Performance
+To assess how well a model generalizes, we split the data into training and testing sets. The model learns
+only from the training set, while the test set acts as unseen data to evaluate performance. A typical split
+is 80% training and 20% testing. This helps detect overfitting — when the model memorizes training
+data but fails on new examples.
+Procedure:
+Why Preprocessing is Essential
+Neural networks are sensitive to the scale and format of input data. Raw data often contains features
+with vastly different ranges (e.g., age in tens vs. income in thousands), categorical labels (like "red",
+"blue"), and inconsistent distributions. Without proper preprocessing, the network may learn slowly,
+get stuck in poor solutions, or fail to converge altogether. Preprocessing transforms raw data into a
+clean, numerical, and standardized format that neural networks can efficiently learn from.
+Department of Software Engineering
+16
+Feature Scaling: Leveling the Playing Field
+Scaling ensures that all input features contribute equally to the learning process. If one feature has a
+much larger range than others, the network may focus disproportionately on it, leading to biased
+updates. Two common scaling methods are:
+Standardization (Z-score normalization): Transforms data to have zero mean and unit variance. This is
+useful when features follow a roughly normal distribution.
+Min-Max Scaling:
+Rescales data to a fixed range, typically [0, 1]. This is helpful when bounds are known and outliers are
+not extreme.
+Scaled inputs lead to smoother loss landscapes, faster convergence, and more stable training.
+Encoding Categorical Variables
+Neural networks can only process numerical data. Categorical variables (like "gender", "color", or
+"city") must be converted into numerical form. The most common method is one-hot encoding, which
+creates binary columns for each category. For example, a feature with three categories — "red", "green",
+"blue" — becomes three binary features. This avoids imposing artificial ordinal relationships (e.g., "red
+< green") that could mislead the model.
+Train-Test Split:
+Evaluating True Performance
+To assess how well a model generalizes, we split the data into training and testing sets. The model learns
+only from the training set, while the test set acts as unseen data to evaluate performance. A typical split
+is 80% training and 20% testing. This helps detect overfitting — when the model memorizes training
+data but fails on new examples.
+Code:
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import OneHotEncoder
+# Simulate a realistic dataset with mixed data types
+np.random.seed(42)
+n_samples = 1000
+data = {
+'age': np.random.normal(35, 12, n_samples).clip(18, 65), # Age between 18-65
+'income': np.random.normal(50000, 15000, n_samples), # Income around $50k
+'gender': np.random.choice(['Male', 'Female'], n_samples),
+'education': np.random.choice(['High School', 'Bachelor', 'Master', 'PhD'], n_samples),
+'experience_years': np.random.exponential(5, n_samples).clip(0, 40), # Work experience
+'target': np.random.choice([0, 1], n_samples) # Binary target (e.g., purchase/no purchase)
+}
+df = pd.DataFrame(data)
+print("Original Data Sample:")
+print(df.head())
+# Separate features (X) and target (y)
+X = df.drop('target', axis=1)
+Department of Software Engineering
+17
+y = df['target'].values.reshape(-1, 1) # Reshape for consistency with neural network input
+# Identify categorical and numerical columns
+categorical_cols = ['gender', 'education']
+numerical_cols = ['age', 'income', 'experience_years']
+# One-hot encode categorical variables to convert them into numerical form
+ohe = OneHotEncoder(sparse_output=False, drop=None) # Keeps all categories
+X_cat_encoded = ohe.fit_transform(X[categorical_cols])
+# Scale numerical features to have zero mean and unit variance (Standardization)
+scaler = StandardScaler()
+X_num_scaled = scaler.fit_transform(X[numerical_cols])
+# Combine scaled numerical and encoded categorical features into a single input array
+X_processed = np.hstack([X_num_scaled, X_cat_encoded])
+# Ensure target is float (required for gradient-based learning)
+y = y.astype(float)
+# Split the data into training (80%) and testing (20%) sets
+# Stratify ensures class balance is preserved in both sets
+X_train, X_test, y_train, y_test = train_test_split(
+X_processed, y, test_size=0.2, random_state=42, stratify=y
+)
+# Print final shapes and summary
+print(f"\nPreprocessing Complete:")
+print(f"Training set: X_train shape = {X_train.shape}, y_train shape = {y_train.shape}")
+print(f"Test set: X_test shape = {X_test.shape}, y_test shape = {y_test.shape}")
+print(f"Total number of features after encoding and scaling: {X_processed.shape[1]}")
+# Optional: Verify that numerical features are properly standardized
+print(f"\nVerification - Scaled numerical features (first 3):")
+print(f"Mean: {X_num_scaled.mean(axis=0)[:3]:.6f}")
+print(f"Std: {X_num_scaled.std(axis=0)[:3]:.6f}")
+# Output is now ready for use in a neural network
+print(f"\n✅ Data preprocessing finished. Use X_train, X_test, y_train, y_test to train your model.")
+Exercises:
+1. Compare StandardScaler and MinMaxScaler outputs on the same data.
+Department of Software Engineering
+18
+2. Handle missing values before encoding and scaling.
+3. Apply preprocessing to a real-world dataset
+Department of Software Engineering
+19
+LAB SESSION 04
+Implement forward and backward propagation algorithms in a
+neural network.
+THEORY
+Forward Propagation: Making Predictions
+Forward propagation is the process by which input data flows through the neural network to produce a
+prediction. Starting from the input layer, each neuron computes a weighted sum of its inputs, adds a
+bias, and applies an activation function. This output becomes the input for the next layer. The process
+continues layer by layer until the final output is generated.
+This step transforms raw input into meaningful predictions—such as class probabilities in classification
+or continuous values in regression. The choice of activation functions (like ReLU in hidden layers and
+sigmoid in output for binary tasks) plays a key role in shaping how information is processed and
+nonlinear patterns are captured.
+Backward Propagation: Learning from Errors
+After forward propagation, the network compares its prediction to the true label using a loss function.
+Backward propagation (or backpropagation) uses this error to compute gradients—how much each
+weight and bias contributed to the mistake. Using the chain rule of calculus, it efficiently calculates
+these gradients by moving backward from the output layer to the input layer.
+These gradients guide the update of weights and biases via optimization algorithms like gradient
+descent. By iteratively applying forward and backward passes, the network gradually reduces its error
+and improves performance. Backpropagation is the core mechanism that enables neural networks to
+learn from data.
+Role of Activation Functions and Their Derivatives
+Activation functions introduce nonlinearity, allowing the network to model complex relationships.
+However, during backpropagation, their derivatives are crucial—they determine how much signal
+passes backward through each neuron. For example, ReLU allows full gradient flow for positive
+activations but blocks it for negative ones, while sigmoid smoothly scales gradients between 0 and 1.
+Incorrect or missing derivative calculations can lead to vanishing gradients or failed training.
+Procedure:
+This implementation demonstrates a complete forward and backward pass for a simple two-layer neural
+network trained on the XOR problem. The network uses ReLU in the hidden layer and sigmoid at the
+output. Mean squared error (MSE) is used as the loss function.
+The code includes:
+ Manual forward propagation through both layers
+ Loss computation
+ Backward propagation using gradient computation via chain rule
+ Parameter updates with gradient descent
+ Training loop with periodic loss reporting
+ All operations are performed using NumPy, ensuring clarity and educational value. No high-
+level frameworks are used
+Department of Software Engineering
+20
+Code:
+import numpy as np
+# Set seed for reproducibility
+np.random.seed(42)
+# Sigmoid activation and its derivative
+def sigmoid(z):
+z = np.clip(z, -500, 500) # Prevent overflow
+return 1 / (1 + np.exp(-z))
+def sigmoid_derivative(a):
+return a * (1 - a)
+# ReLU activation and its derivative
+def relu(z):
+return np.maximum(0, z)
+def relu_derivative(a):
+return (a > 0).astype(float)
+# Mean Squared Error loss
+def mse_loss(y_true, y_pred):
+return np.mean((y_true - y_pred) ** 2)
+# XOR dataset
+X = np.array([[0, 0],
+[0, 1],
+[1, 0],
+[1, 1]]) # Input features
+y = np.array([[0],
+[1],
+[1],
+[0]]) # Target labels
+# Hyperparameters
+input_size = 2
+hidden_size = 3
+output_size = 1
+learning_rate = 1.0
+epochs = 1000
+# Initialize weights and biases
+W1 = np.random.randn(input_size, hidden_size) * 0.5
+b1 = np.zeros((1, hidden_size))
+W2 = np.random.randn(hidden_size, output_size) * 0.5
+b2 = np.zeros((1, output_size))
+# Training loop
+for epoch in range(epochs):
+# -------------------------------
+Department of Software Engineering
+21
+# Forward Propagation
+# -------------------------------
+# Layer 1 (Hidden): W1 * X + b1 → ReLU
+z1 = np.dot(X, W1) + b1
+a1 = relu(z1)
+# Layer 2 (Output): W2 * a1 + b2 → Sigmoid
+z2 = np.dot(a1, W2) + b2
+a2 = sigmoid(z2) # Final prediction
+# Compute loss
+loss = mse_loss(y, a2)
+# Print loss every 100 epochs
+if epoch % 100 == 0:
+print(f"Epoch {epoch}, Loss: {loss:.6f}")
+# -------------------------------
+# Backward Propagation
+# -------------------------------
+m = X.shape[0] # Number of samples
+# Output layer gradient: dL/dz2
+dz2 = (a2 - y) * sigmoid_derivative(a2) / m
+# Gradients for W2 and b2
+dW2 = np.dot(a1.T, dz2)
+db2 = np.sum(dz2, axis=0, keepdims=True)
+# Back to hidden layer
+da1 = np.dot(dz2, W2.T)
+dz1 = da1 * relu_derivative(a1)
+# Gradients for W1 and b1
+dW1 = np.dot(X.T, dz1)
+db1 = np.sum(dz1, axis=0, keepdims=True)
+# -------------------------------
+# Update Parameters
+# -------------------------------
+W1 -= learning_rate * dW1
+b1 -= learning_rate * db1
+W2 -= learning_rate * dW2
+b2 -= learning_rate * db2
+# Final predictions after training
+print("\nFinal Predictions:")
+predictions = sigmoid(np.dot(relu(np.dot(X, W1) + b1), W2) + b2)
+binary_predictions = (predictions > 0.5).astype(int)
+print("Input\t\tTrue\tPredicted\tRounded")
+for x, t, p, r in zip(X, y, predictions, binary_predictions):
+print(f"{x}\t{t[0]}\t{p[0]:.4f}\t\t{r[0]}")
+Department of Software Engineering
+22
+Exercises:
+Derive and implement gradients for ReLU activation.
+Print gradient values at each layer for debugging.
+Department of Software Engineering
+23
+Test backpropagation on a single training example.
+Department of Software Engineering
+24
+NED University of Engineering & Technology
+Department of Software Engineering
+Course Code and Title
+Criteria (5) (4) (3) (2) (1) (0)
+Tool Selection
+& Application
+Selects and
+applies
+most
+appropriate
+modern tool
+with
+precision.
+Correct
+tool
+selection;
+minor
+gaps in
+applicatio
+n.
+Adequate
+tool choice;
+some
+inaccuracy in
+use.
+Limited
+understandi
+ng of tool
+use.
+Incorrect or
+unsafe tool
+selection.
+No
+attempt.
+Operational
+Skill & Control
+Operates
+tool with
+high
+precision,
+stability,
+and control.
+Operates
+tool well;
+minor
+errors.
+Adequate
+control but
+occasional
+inaccuracy.
+Struggles
+with control
+and
+precision.
+Very poor
+handling;
+unsafe.
+No
+operatio
+n.
+Integration
+with
+Experiment/Ta
+sk
+Tool
+seamlessly
+integrated
+with task
+for optimal
+results.
+Well-
+integrated;
+minor
+adjustmen
+ts needed.
+Adequate
+integration
+but not
+smooth.
+Weak
+integration;
+tool use
+hinders task.
+Poor
+integration;
+ineffective.
+Not
+used.
+Data
+Acquisition &
+Accuracy
+Data
+precise,
+reliable,
+and
+properly
+documented
+.
+Data
+mostly
+accurate;
+small
+variations.
+Adequate
+data with
+noticeable
+inconsistenci
+es.
+Inaccurate
+or
+incomplete
+data.
+Very
+poor/unsafe
+data
+handling.
+No data.
+Professional
+Practice &
+Safety
+Demonstrat
+es
+professional
+precision,
+safety, and
+compliance.
+Mostly
+profession
+al and
+safe.
+Adequate
+safety; minor
+lapses.
+Frequent
+lapses;
+inconsistent.
+Unsafe and
+unprofession
+al.
+No
+practice
+shown.
+Weighted CLO
+Score
+Remarks and
+Signature
+Department of Software Engineering
+25
+LAB SESSION 05
+Design a neural network using TensorFlow for classification
+tasks.
+THEORY
+TensorFlow is an open-source machine learning framework developed by Google that enables efficient
+computation across a variety of platforms—from CPUs and GPUs to cloud TPUs. It provides powerful
+tools for building and training deep neural networks at scale. Keras, now integrated as tf.keras, is a
+high-level API built on top of TensorFlow that simplifies the process of designing, training, and
+evaluating neural networks. Its user-friendly interface allows researchers and developers to rapidly
+prototype models without sacrificing performance or flexibility.
+For classification tasks—such as identifying handwritten digits, categorizing images, or predicting
+customer behavior—neural networks learn to map input features to discrete class labels. These models
+automatically extract hierarchical representations from raw data, making them especially effective when
+dealing with complex, high-dimensional inputs like images, audio, or text.
+Why Use Keras for Classification?
+Keras abstracts away low-level implementation details, allowing users to focus on model architecture
+and experimentation. With just a few lines of code, you can define fully connected (Dense) layers,
+convolutional layers, or recurrent layers, apply activation functions, and configure training settings.
+This makes Keras ideal for both beginners learning deep learning and experts building advanced
+models.
+In classification problems, the final layer typically uses a softmax activation for multi-class tasks (e.g.,
+MNIST with 10 digits) or sigmoid for binary classification. The network outputs probability-like scores
+for each class, which are compared to true labels using a suitable loss function such as categorical
+crossentropy (multi-class) or binary crossentropy (binary). During training, an optimizer like Adam or
+SGD adjusts the model’s weights to minimize this loss via backpropagation.
+Model Training and Evaluation Workflow
+The typical workflow involves splitting data into training and testing sets, scaling or normalizing inputs,
+defining the network architecture, compiling the model with optimization settings, and fitting it to the
+data. Keras provides built-in support for monitoring metrics like accuracy, saving checkpoints, and
+visualizing training progress. After training, the model can be evaluated on unseen data to assess
+generalization performance and make predictions on new samples.
+Thanks to TensorFlow's computational efficiency and Keras’s simplicity, designing robust
+classification models has become accessible and scalable—from small datasets like Iris to large-scale
+image recognition systems.
+Procedure:
+This implementation demonstrates how to design, train, and evaluate a neural network for classification
+using the MNIST dataset, a benchmark dataset of 28×28 grayscale images of handwritten digits (0–9).
+Department of Software Engineering
+26
+The model is built using the Keras Sequential API, compiled with appropriate settings, and trained to
+classify each image into one of ten digit classes.
+The procedure includes:
+ Loading and preprocessing the data (normalization and one-hot encoding)
+ Defining a feedforward neural network with Dense layers
+ Compiling the model with Adam optimizer and categorical crossentropy loss
+ Training the model and monitoring accuracy
+ Evaluating performance on test data
+All steps use tensorflow.keras , ensuring compatibility, efficiency, and ease of use.
+Code:
+import tensorflow as tf
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Dense, Flatten
+from tensorflow.keras.utils import to_categorical
+import numpy as np
+# Set random seed for reproducibility
+tf.random.set_seed(42)
+# -------------------------------
+# Step 1: Load and Preprocess Data
+# -------------------------------
+# Load MNIST dataset (handwritten digits)
+(x_train, y_train), (x_test, y_test) = tf.keras.datasets.mnist.load_data()
+# Normalize pixel values to range [0, 1]
+x_train = x_train.astype('float32') / 255.0
+x_test = x_test.astype('float32') / 255.0
+# Convert integer labels to one-hot encoded vectors
+y_train_cat = to_categorical(y_train, num_classes=10)
+y_test_cat = to_categorical(y_test, num_classes=10)
+print(f"Training data shape: {x_train.shape}") # (60000, 28, 28)
+print(f"Test data shape: {x_test.shape}") # (10000, 28, 28)
+print(f"Training labels shape (one-hot): {y_train_cat.shape}") # (60000, 10)
+# -------------------------------
+# Step 2: Define the Model
+# -------------------------------
+# Create a Sequential model
+model = Sequential([
+Flatten(input_shape=(28, 28)), # Flatten 28x28 images to 784-dimensional vector
+Dense(128, activation='relu'), # Hidden layer with 128 neurons, ReLU activation
+Dense(64, activation='relu'), # Second hidden layer with 64 neurons
+Dense(10, activation='softmax') # Output layer with 10 neurons (one per class)
+])
+# Display model architecture
+model.summary()
+Department of Software Engineering
+27
+# -------------------------------
+# Step 3: Compile the Model
+# -------------------------------
+model.compile(
+optimizer='adam', # Adam optimizer - adaptive learning rates
+loss='categorical_crossentropy', # Loss function for multi-class classification
+metrics=['accuracy'] # Monitor accuracy during training
+)
+# -------------------------------
+# Step 4: Train the Model
+# -------------------------------
+print("\nTraining the model...")
+history = model.fit(
+x_train, y_train_cat,
+epochs=10,
+batch_size=32,
+validation_data=(x_test, y_test_cat),
+verbose=1
+)
+# Step 5: Evaluate and Predict
+# -------------------------------
+# Evaluate on test set
+test_loss, test_accuracy = model.evaluate(x_test, y_test_cat, verbose=0)
+print(f"\n✅ Test Accuracy: {test_accuracy:.4f} ({test_accuracy * 100:.2f}%)")
+# Make predictions on first 5 test images
+predictions = model.predict(x_test[:5])
+predicted_classes = np.argmax(predictions, axis=1)
+true_classes = np.argmax(y_test_cat[:5], axis=1)
+print("\nSample Predictions:")
+for i in range(5):
+print(f"Image {i+1} → True: {true_classes[i]}, Predicted: {predicted_classes[i]}")
+Exercises:
+Experiment with different numbers of hidden layers and neurons.
+Department of Software Engineering
+28
+Use dropout to reduce overfitting and observe accuracy changes.
+Department of Software Engineering
+29
+Plot training and validation accuracy over epochs.
+Department of Software Engineering
+30
+LAB SESSION 06
+Apply basic image processing operations (grayscale, edge
+detection) in MATLAB.
+THEORY
+Image processing is a fundamental aspect of computer vision, involving the manipulation and analysis
+of digital images to enhance or extract information. In MATLAB, powerful built-in functions make it
+easy to perform basic operations like converting color images to grayscale and detecting edges — key
+preprocessing steps in many applications such as medical imaging, robotics, and surveillance.
+Converting an image to grayscale reduces its complexity by mapping the three RGB channels (Red,
+Green, Blue) into a single intensity value per pixel. This simplifies further processing and reduces
+computational load. The standard formula used is a weighted sum: 0.299*R + 0.587*G + 0.114*B ,
+reflecting human eye sensitivity to different colors.
+Edge detection identifies sharp changes in pixel intensity, which typically correspond to object
+boundaries. The Sobel operator is a widely used gradient-based method that computes horizontal and
+vertical derivatives to highlight edges. MATLAB provides the edge() function with multiple methods
+(Sobel, Canny, Prewitt), enabling flexible edge extraction based on noise levels and required precision.
+These operations form the foundation for higher-level tasks such as segmentation, object recognition,
+and feature extraction.
+Procedure:
+This implementation captures live video from the computer’s webcam using OpenCV. Each frame is
+converted to grayscale to simplify processing, then smoothed using Gaussian blur to reduce noise that
+could interfere with edge detection. The Canny edge detector is applied to highlight strong intensity
+gradients, revealing object boundaries in real time. The original and processed frames are displayed
+side by side in a window, allowing visual comparison. The loop continues until the user presses the Esc
+key, which terminates the application gracefully.
+This pipeline demonstrates a foundational real-time computer vision workflow: acquire → preprocess
+→ analyze → display. It can be extended to include motion detection, object tracking, or integration
+with machine learning models.
+Code:
+import cv2
+# Initialize video capture (0 = default camera)
+cap = cv2.VideoCapture(0)
+print("Press ESC to exit real-time processing.")
+while True:
+ret, frame = cap.read()
+if not ret:
+break
+# Convert to grayscale
+gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+# Apply Gaussian blur to reduce noise
+blurred = cv2.GaussianBlur(gray, (5, 5), 0)
+Department of Software Engineering
+31
+# Edge detection using Canny
+edges = cv2.Canny(blurred, 50, 150)
+# Display original and processed frames
+cv2.imshow('Original', frame)
+cv2.imshow('Edges', edges)
+# Break on ESC key
+if cv2.waitKey(1) == 27:
+break
+# Release resources
+cap.release()
+cv2.destroyAllWindows()
+Exercises:
+Compare edge detection results using Sobel, Prewitt, and Canny methods.
+Department of Software Engineering
+32
+Adjust threshold values in Canny edge detection and observe changes.
+Add noise to the image and analyze its effect on edge detection.
+Department of Software Engineering
+33
+NED University of Engineering & Technology
+Department of Software Engineering
+Course Code and Title
+Criteria (5) (4) (3) (2) (1) (0)
+Tool Selection
+& Application
+Selects and
+applies
+most
+appropriate
+modern tool
+with
+precision.
+Correct
+tool
+selection;
+minor
+gaps in
+applicatio
+n.
+Adequate
+tool choice;
+some
+inaccuracy in
+use.
+Limited
+understandi
+ng of tool
+use.
+Incorrect or
+unsafe tool
+selection.
+No
+attempt.
+Operational
+Skill & Control
+Operates
+tool with
+high
+precision,
+stability,
+and control.
+Operates
+tool well;
+minor
+errors.
+Adequate
+control but
+occasional
+inaccuracy.
+Struggles
+with control
+and
+precision.
+Very poor
+handling;
+unsafe.
+No
+operatio
+n.
+Integration
+with
+Experiment/Ta
+sk
+Tool
+seamlessly
+integrated
+with task
+for optimal
+results.
+Well-
+integrated;
+minor
+adjustmen
+ts needed.
+Adequate
+integration
+but not
+smooth.
+Weak
+integration;
+tool use
+hinders task.
+Poor
+integration;
+ineffective.
+Not
+used.
+Data
+Acquisition &
+Accuracy
+Data
+precise,
+reliable,
+and
+properly
+documented
+.
+Data
+mostly
+accurate;
+small
+variations.
+Adequate
+data with
+noticeable
+inconsistenci
+es.
+Inaccurate
+or
+incomplete
+data.
+Very
+poor/unsafe
+data
+handling.
+No data.
+Professional
+Practice &
+Safety
+Demonstrat
+es
+professional
+precision,
+safety, and
+compliance.
+Mostly
+profession
+al and
+safe.
+Adequate
+safety; minor
+lapses.
+Frequent
+lapses;
+inconsistent.
+Unsafe and
+unprofession
+al.
+No
+practice
+shown.
+Weighted CLO
+Score
+Remarks and
+Signature
+\
+Department of Software Engineering
+34
+LAB SESSION 07
+Use OpenCV to perform real-time image processing and feature
+extraction
+THEORY
+Computer vision enables machines to interpret and understand visual information from the world, much
+like human vision. At the heart of many computer vision systems lies real-time image processing, where
+video streams are analyzed frame by frame to extract meaningful information instantly. This capability
+is essential in applications such as surveillance, autonomous vehicles, robotics, augmented reality, and
+medical imaging.
+OpenCV (Open Source Computer Vision Library) is one of the most widely used libraries for
+developing real-time computer vision applications. Written in C++ but accessible through Python via
+the cv2 module, OpenCV provides hundreds of optimized functions for image and video analysis. It
+supports operations ranging from basic color manipulation to advanced machine learning-based object
+detection.
+In real-time processing, a camera feed (such as a webcam) is continuously captured, and each frame
+undergoes a series of transformations. The typical pipeline includes:
+Reading frames from a video source
+Preprocessing — converting to grayscale, resizing, denoising
+Feature extraction — detecting edges, corners, blobs, or textures that represent important structures in
+the image
+Analysis and decision-making — using extracted features for tasks like object tracking or motion
+detection
+One of the most fundamental forms of feature extraction is edge detection, which identifies points in
+an image where brightness changes sharply — often corresponding to object boundaries. The Canny
+edge detector, developed by John Canny, is a multi-stage algorithm that includes noise reduction,
+gradient calculation, non-maximum suppression, and hysteresis thresholding. It produces clean, thin
+edges and is widely used due to its accuracy and robustness.
+Another key preprocessing step is Gaussian blurring, which smooths the image by reducing high-
+frequency noise that can lead to false edge detection. Similarly, grayscale conversion simplifies
+computation by reducing a 3-channel RGB image to a single intensity channel, which is sufficient for
+many vision tasks.
+Beyond edges, OpenCV supports advanced feature detectors like SIFT, SURF, and ORB, which
+identify distinctive keypoints invariant to scale, rotation, and lighting — crucial for object recognition
+and image stitching.
+By combining real-time capture with efficient processing and feature extraction, OpenCV allows
+developers to build responsive and intelligent visual systems that can react to dynamic environments.
+Procedure:
+This lab demonstrates how to use OpenCV to capture live video from a webcam and perform real-time
+image processing with feature extraction. The goal is to display both the original video stream and a
+processed version highlighting detected edges using the Canny edge detector.
+The procedure involves:
+ Initializing the video capture device (usually the built-in webcam).
+ Entering a continuous loop to read frames one by one.
+ Converting each frame to grayscale to simplify processing.
+ Applying Gaussian blur to reduce noise and improve edge detection accuracy.
+ Using the Canny algorithm to extract edges from the smoothed grayscale image.
+Department of Software Engineering
+35
+ Displaying both the original and edge-detected frames in separate windows.
+ Allowing the user to terminate the program gracefully by pressing the Esc key.
+This setup forms the foundation for more complex applications such as motion detection, shape
+recognition, and real-time object tracking. The code is designed to be simple, readable, and extensible
+— ideal for learning and experimentation.
+All operations are performed using OpenCV’s Python bindings ( cv2 ), which integrate seamlessly with
+NumPy arrays, enabling efficient numerical processing.
+Code:
+import cv2
+# Initialize video capture from the default camera (index 0)
+cap = cv2.VideoCapture(0)
+# Check if the camera opened successfully
+if not cap.isOpened():
+print("Error: Could not open camera.")
+exit()
+print("Real-Time Image Processing Started")
+print("Press ESC key to exit the application")
+while True:
+# Read a frame from the video stream
+ret, frame = cap.read()
+# If frame reading fails, break the loop
+if not ret:
+print("Failed to grab frame")
+break
+# Step 1: Convert to grayscale for efficient processing
+gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+# Step 2: Apply Gaussian blur to reduce noise and smooth the image
+# Kernel size (5,5) and sigma = 0 (automatically calculated)
+blurred = cv2.GaussianBlur(gray, (5, 5), 0)
+# Step 3: Perform Canny edge detection
+# Thresholds: low = 50, high = 150 (can be tuned)
+edges = cv2.Canny(blurred, 50, 150)
+# Step 4: Display the original and processed frames
+cv2.imshow('Original Video', frame)
+cv2.imshow('Edge Detection (Canny)', edges)
+# Step 5: Wait for a key press (1ms delay); exit on ESC (ASCII 27)
+key = cv2.waitKey(1) & 0xFF
+if key == 27: # ESC key
+break
+# Release the camera and close all OpenCV windows
+cap.release()
+Department of Software Engineering
+36
+cv2.destroyAllWindows()
+print("Real-Time Processing Ended. Windows Closed.")
+Exercises:
+Detect and draw contours around moving objects in real time.
+Apply color filtering (e.g., detect red objects) using HSV conversion.
+Department of Software Engineering
+37
+Measure and display the number of detected features per frame.
+Department of Software Engineering
+38
+LAB SESSION 08
+Integrating Concepts from Previous Labs
+(OEL)
+OBJECTIVE
+To encourage students to synthesize and apply concepts learned in Labs 1–7 by designing and
+implementing a small-scale AI project that integrates logic, neural networks, data preprocessing,
+and image processing. Students will demonstrate understanding through experimentation,
+documentation, and analysis.
+EVALUATION METHOD
+ Project Proposal & Design (20%): Clarity of objective, integration of at least 3 prior lab concepts.
+ Implementation (40%): Code functionality, modularity, correctness.
+ Documentation & Reflection (30%): Explanation of design choices, challenges faced, and learning
+outcomes.
+ Creativity & Initiative (10%): Originality in approach or application.
+TASKS
+1. A logic-based image filter selector (e.g., use AND/OR rules to decide whether to apply
+edge detection).
+2. A binary classifier that uses custom neural network on preprocessed image features.
+Department of Software Engineering
+39
+ED University of Engineering & Technology
+Department of Software Engineering
+OEL RUBRICS
+Course Code and Title
+Criteria
+Achieved
+(1)
+Not Achieved
+(0) Marks
+Problem
+Identification
+Able to correctly identify the
+problem(s) and all required data
+(input and output)
+Not able to correctly identify the
+problem(s) and all required data (input
+and output).
+Problem
+Solving Skills
+Uses an effective strategy to solve
+the problem(s) and clearly identifies
+the steps
+Uses an ineffective strategy to solve the
+problem(s) and completely misses the
+steps
+Implementati
+on &
+Debugging
+Efficient implementation and
+excellent debugging skills. Solution
+works without any error
+Incomplete implementation and
+ineffective debugging skills. Major
+errors in the implementation.
+Deliverable(s) Generates correct and complete
+output.
+Cannot generate the desired output.
+Depth of
+Knowledge
+Thorough grasp of the concepts
+covered in the lab and can apply it
+in real-life situations
+Does not grasp the concepts covered in
+the lab and cannot identify any real-life
+application
+Weighted
+CLO Score
+Remarks and
+Signature
+Department of Software Engineering
+40
+LAB SESSION 09
+Develop a working computer vision application (e.g.,
+face/object detection).
+THEORY
+Computer vision is a branch of artificial intelligence that enables machines to interpret and understand
+visual data from the world — such as images and videos. A working computer vision application
+integrates multiple stages of image processing, feature extraction, and decision-making to perform
+meaningful tasks in real time. One of the most widely used and impactful applications is face detection,
+which identifies human faces within an image or video stream.
+Face detection serves as a foundational step for numerous advanced technologies, including facial
+recognition, emotion analysis, augmented reality filters, surveillance systems, and human-computer
+interaction. It allows systems to locate faces automatically, regardless of size, orientation, or lighting
+conditions, and draw bounding boxes around them for further processing.
+There are two main approaches to face detection:
+Traditional methods using handcrafted features and classifiers — such as Haar Cascades with Viola-
+Jones algorithm.
+Deep learning-based methods using convolutional neural networks (CNNs), like MTCNN or models
+in DNN module of OpenCV.
+The Haar Cascade classifier is particularly popular for real-time applications due to its speed and
+efficiency, even on low-power devices. It works by training on thousands of positive (face) and negative
+(non-face) images to learn patterns of edge, line, and texture features that commonly appear in human
+faces. Once trained, the classifier can scan an image at multiple scales and positions to detect faces.
+Despite being less accurate than deep learning models under challenging conditions (e.g., extreme
+angles or poor lighting), Haar Cascades remain valuable for educational purposes and lightweight
+deployment because they require minimal computational resources and do not depend on GPUs.
+A complete computer vision application follows a pipeline:
+ Input acquisition: Capture images or video from a camera or file.
+ Preprocessing: Convert to grayscale, resize, normalize.
+ Detection: Apply the trained model to find objects.
+ Post-processing: Filter results, draw bounding boxes, label detections.
+ Output display: Show results in real time or save for analysis.
+ By combining these components into a cohesive system, we create a functional, responsive
+application capable of interacting with the real world.Procedure:
+ Load a pre-trained model (e.g., Haar cascade for face detection).
+ Capture video using OpenCV.
+ Detect faces/objects using detectMultiScale .
+ Draw bounding boxes around detected regions.
+ Display results in real time with labels
+Department of Software Engineering
+41
+Procedure
+This lab demonstrates how to build a real-time face detection application using OpenCV and a pre-
+trained Haar Cascade classifier. The application captures live video from the webcam, processes each
+frame to detect faces, draws rectangles around detected faces, and displays the annotated video in a
+window. The program runs continuously until the user terminates it.
+The Procedure includes:
+Loading the pre-trained Haar Cascade XML file for frontal face detection.
+Initializing video capture from the default camera.
+Processing each frame in a loop:
+Converting to grayscale (required by Haar Cascades).
+Applying histogram equalization to improve contrast and detection accuracy.
+Running the face detector with adjustable sensitivity parameters.
+Drawing colored bounding boxes and labels around detected faces.
+Displaying the output in real time.
+Allowing graceful exit via the Esc key.
+This implementation is self-contained, requires no training, and runs efficiently on standard hardware.
+It illustrates how modular components — data input, model inference, visualization — come together
+to form a practical AI-powered application.
+The same framework can be extended to detect eyes, smiles, or multiple object types by loading
+additional cascade files.
+Code:
+import cv2
+# Load the pre-trained Haar Cascade classifier for face detection
+face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades +
+'haarcascade_frontalface_default.xml')
+# Initialize video capture from the default camera (usually webcam)
+cap = cv2.VideoCapture(0)
+# Check if the camera opened successfully
+if not cap.isOpened():
+print("Error: Could not access the camera.")
+exit()
+print("Face Detection Application Started")
+print("Press ESC key to exit")
+while True:
+# Read a frame from the video stream
+ret, frame = cap.read()
+# If frame capture fails, break the loop
+if not ret:
+print("Failed to grab frame")
+break
+# Step 1: Convert to grayscale (Haar Cascades require single-channel images)
+gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+# Optional: Improve contrast using histogram equalization
+gray = cv2.equalizeHist(gray)
+Department of Software Engineering
+42
+# Step 2: Detect faces in the image
+# scaleFactor: how much the image is reduced at each scale (1.1 = 10% reduction)
+# minNeighbors: how many neighboring rectangles must agree (higher = fewer false positives)
+# minSize: minimum window size to consider
+faces = face_cascade.detectMultiScale(
+gray,
+scaleFactor=1.1,
+minNeighbors=5,
+minSize=(30, 30),
+flags=cv2.CASCADE_SCALE_IMAGE
+)
+# Step 3: Draw bounding boxes and labels for each detected face
+for (x, y, w, h) in faces:
+# Draw a blue rectangle around the face
+cv2.rectangle(frame, (x, y), (x + w, y + h), (255, 0, 0), 2)
+# Add a label above the face
+cv2.putText(frame, 'Face', (x, y - 10), cv2.FONT_HERSHEY_SIMPLEX,
+0.7, (255, 0, 0), 2)
+# Step 4: Display the number of faces detected
+cv2.putText(frame, f'Faces: {len(faces)}', (10, 30), cv2.FONT_HERSHEY_SIMPLEX,
+1, (0, 255, 0), 2)
+# Step 5: Show the annotated video frame
+cv2.imshow('Real-Time Face Detection', frame)
+# Step 6: Wait for key press; exit on ESC (ASCII code 27)
+if cv2.waitKey(1) == 27:
+break
+# Release the camera and close all OpenCV windows
+cap.release()
+cv2.destroyAllWindows()
+print("Face Detection Application Ended.")
+Exercises:
+Extend detection to eyes or smiles within detected faces.
+Count the number of faces in each frame.
+Save detected regions as cropped images.
+Department of Software Engineering
+43
+Count the number of faces in each frame.
+Save detected regions as cropped images.
+Department of Software Engineering
+44
+LAB SESSION 10
+Represent knowledge using frames and inheritance in expert
+systems.
+THEORY
+Expert systems are a branch of artificial intelligence designed to emulate the decision -making
+ability of a human expert in a specific domain, such as medical diagnosis, financial planning, or
+technical troubleshooting. A core component of these systems is knowledge representation — the
+method by which facts, rules, and relationships are structured so that a machine can reason about
+them effectively.
+One of the most intuitive and powerful knowledge representation techniques is the frame-based
+model. A frame is a data structure that organizes information about a concept, object, or event in
+a structured, hierarchical way. It resembles an object in object-oriented programming and consists
+of slots (attributes) and their corresponding values.
+For example, a frame representing a "Car" might have slots like:
+Make : Toyota
+Model : Camry
+Year : 2020
+Color : Blue
+Engine : 4-cylinder
+Frames can also include Procedures (procedural attachments), default values, and constraints,
+making them rich and flexible.
+A key strength of frame-based systems is inheritance — the ability for frames to inherit properties
+from more general (parent) frames. This supports hierarchical organization and reduces
+redundancy. For instance:
+A general frame Vehicle might have slots like wheels , engine , and fuel_type .
+Specific subframes like Car, Motorcycle, and Truck can inherit these attributes while adding or
+overriding specific details.This mimics real-world categorization (e.g., all cars are vehicles) and
+enables efficient reasoning — if a property is not defined in a specific frame, the system can infer
+it from its parent.
+Inheritance can be:
+Single inheritance: A frame inherits from one parent.
+Multiple inheritance: A frame inherits from multiple parents (e.g., a HybridCar inherits from
+both Car and ElectricVehicle).
+Frame-based systems support default reasoning (assuming typical values unless stated otherwise)
+and exceptions (overriding inherited values when necessary). For example, while most birds can
+fly, a penguin is a bird that cannot — this exception is easily represented by overriding the can_fly
+slot.
+Department of Software Engineering
+45
+These features make frames ideal for building intelligent systems that need to manage c omplex,
+structured knowledge and perform logical inference.
+Procedure:
+This lab demonstrates how to model real-world knowledge using frames and inheritance in Python.
+We simulate a biological classification system where animals are organized hierarchica lly: from
+general classes like Animal to more specific ones like Mammal, Bird, and Dog. Each frame is
+implemented as a class, with inheritance enabling shared attributes and behaviors.
+The Procedure includes:
+Defining a base Animal class with common attributes like species, habitat, and movement.
+Creating subclasses such as Mammal and Bird that inherit from Animal and add specialized
+features.
+Further specializing into concrete instances like Dog and Eagle, which can override inherited
+properties.
+Implementing methods to display information, demonstrating how inherited and overridden data
+coexist.
+Instantiating objects and printing their descriptions to verify correct knowledge representation.
+This approach mirrors how expert systems organize domain knowledge — enabling reuse,
+consistency, and logical inference. The same pattern can be extended to domains like medical
+diagnosis (e.g., Disease → InfectiousDisease → Flu), customer profiles, or equipment databases.
+The implementation uses Python’s class system to emulate frame-based knowledge, making it
+both educational and practical.
+Code:
+# Base frame: Animal
+class Animal:
+def __init__(self, name, species, habitat, movement):
+self.name = name
+self.species = species
+self.habitat = habitat
+self.movement = movement
+def describe(self):
+return (f"{self.name} is a {self.species} that lives in {self.habitat} "
+f"and moves by {self.movement}.")
+# Subframe: Mammal inherits from Animal
+class Mammal(Animal):
+def __init__(self, name, species, habitat, fur_color, diet="Herbivore or Carnivore"):
+super().__init__(name, species, habitat, movement="walking")
+self.fur_color = fur_color
+self.diet = diet
+def describe(self):
+base_desc = super().describe()
+return f"{base_desc} It has {self.fur_color} fur and is a {self.diet}."
+# Subframe: Bird inherits from Animal
+class Bird(Animal):
+def __init__(self, name, species, habitat, wing_span, can_fly=True):
+super().__init__(name, species, habitat, movement="flying" if can_fly else "hopping")
+Department of Software Engineering
+46
+self.wing_span = wing_span # in cm
+self.can_fly = can_fly
+def describe(self):
+base_desc = super().describe()
+flight = "can fly" if self.can_fly else "cannot fly"
+return f"{base_desc} It {flight} and has a wingspan of {self.wing_span} cm."
+# Specific instances using inheritance
+class Dog(Mammal):
+def __init__(self, name, breed, fur_color):
+species = f"Canis lupus familiaris ({breed})"
+super().__init__(name, species, habitat="Human homes", fur_color=fur_color,
+diet="Omnivore")
+class Penguin(Bird):
+def __init__(self, name):
+super().__init__(name, species="Aptenodytes forsteri", habitat="Antarctica",
+wing_span=80, can_fly=False)
+# Create and display examples
+if __name__ == "__main__":
+print("=== Frame-Based Knowledge Representation ===\n")
+# General animal
+lion = Animal("Simba", "Panthera leo", "Savanna", "walking")
+print(lion.describe())
+# Mammal (inherits from Animal)
+elephant = Mammal("Dumbo", "Loxodonta africana", "Forest", "gray", "Herbivore")
+print(elephant.describe())
+# Dog (inherits from Mammal)
+dog = Dog("Buddy", "Golden Retriever", "golden")
+print(dog.describe())
+# Bird
+eagle = Bird("Freedom", "Aquila chrysaetos", "Mountains", 220, can_fly=True)
+print(eagle.describe())
+# Penguin – a bird that cannot fly (demonstrates exception via override)
+penguin = Penguin("Pingu")
+print(penguin.describe())
+Department of Software Engineering
+47
+Exercises:
+Design a frame system for animals with inheritance (Mammal → Dog).
+Add procedural attachments (e.g., method to compute speed).
+Implement multiple inheritance (e.g., AmphibiousVehicle)..
+Department of Software Engineering
+48
+LAB SESSION 11
+Understand the structure and function of a Flex program for
+lexical analysis.
+THEORY
+Lexical analysis is the first phase in the compilation process, where a stream of characters (source code)
+is converted into meaningful units called tokens — such as keywords, identifiers, operators, literals,
+and punctuation. This task is performed by a lexer (or scanner), which reads the input character by
+character and groups them into tokens based on predefined patterns.
+Flex (Fast Lexical Analyzer Generator) is a powerful tool used to automatically generate efficient
+lexers. It takes a specification file (with a .l extension) containing regular expressions and corresponding
+C code actions, then produces a C program (lex.yy.c) that implements the scanner. This generated code
+can be compiled into an executable or integrated into larger systems like compilers, interpreters, or rule-
+based AI applications.
+A Flex program has a well-defined structure consisting of three main sections, separated by %%:
+Definitions Section
+Contains C header code inside %{ ... %} for including libraries and declaring global variables.
+Defines macros (symbolic names for regular expressions) to simplify complex patterns.
+Example: DIGIT [0-9] defines a macro named DIGIT.
+Rules Section
+Contains pattern-action pairs: pattern { action }
+Each pattern is a regular expression that matches a specific token.
+The associated action (C code) is executed when the pattern is matched.
+Flex uses the longest match rule and prioritizes the first matching rule in case of ties.
+Common patterns include:
+[a-zA-Z][a-zA-Z0-9]* → matches identifiers
+{DIGIT}+(\.{DIGIT}+)? → matches integers and decimals
+"if"|"else"|"while" → matches keywords
+User Code Section
+Contains additional C functions, including the mandatory main() function.
+Includes yywrap() — a function called when input ends. Returning 1 indicates no more files; 0 continues
+scanning.
+The scanner function yylex() is automatically generated and starts the lexical analysis.
+Flex works closely with Yacc or Bison (parser generators) in full compiler pipelines, but it is also useful
+in standalone applications such as:
+Syntax highlighters
+Configuration file parsers
+Command-line interpreters
+Natural language processing tools
+Expert systems using pattern matching (e.g., chatbots)
+Because Flex-generated scanners run in linear time and are highly optimized, they form the backbone
+of many language processing systems.Understanding the structure and function of a Flex program
+enables developers to build robust, efficient, and maintainable lexical analyzers for both programming
+languages and domain-specific rule engines.
+Department of Software Engineering
+49
+Procedure:
+Lexical analysis is the first phase in the compilation process, where a stream of characters (source code)
+is converted into meaningful units called tokens — such as keywords, identifiers, operators, literals,
+and punctuation. This task is performed by a lexer (or scanner), which reads the input character by
+character and groups them into tokens based on predefined patterns.
+Flex (Fast Lexical Analyzer Generator) is a powerful tool used to automatically generate efficient
+lexers. It takes a specification file (with a .l extension) containing regular expressions and corresponding
+C code actions, then produces a C program (lex.yy.c) that implements the scanner. This generated code
+can be compiled into an executable or integrated into larger systems like compilers, interpreters, or rule-
+based AI applications.
+A Flex program has a well-defined structure consisting of three main sections, separated by %%:
+Contains C header code inside %{ ... %} for including libraries and declaring global variables.
+Defines macros (symbolic names for regular expressions) to simplify complex patterns.
+Example: DIGIT [0-9] defines a macro named DIGIT.
+Rules Section
+Contains pattern-action pairs: pattern { action }
+Each pattern is a regular expression that matches a specific token.
+The associated action (C code) is executed when the pattern is matched.
+Flex uses the longest match rule and prioritizes the first matching rule in case of ties.
+Common patterns include:
+[a-zA-Z][a-zA-Z0-9]* → matches identifiers
+{DIGIT}+(\.{DIGIT}+)? → matches integers and decimals
+"if"|"else"|"while" → matches keywords
+User Code Section
+Contains additional C functions, including the mandatory main() function.
+Includes yywrap() — a function called when input ends. Returning 1 indicates no more files; 0 continues
+scanning.
+The scanner function yylex() is automatically generated and starts the lexical analysis.
+Flex works closely with Yacc or Bison (parser generators) in full compiler pipelines, but it is also useful
+in standalone applications such as:
+Syntax highlighters
+Configuration file parsers
+Command-line interpreters
+Natural language processing tools
+Expert systems using pattern matching (e.g., chatbots)
+Because Flex-generated scanners run in linear time and are highly optimized, they form the backbone
+of many language processing systems.
+Understanding the structure and function of a Flex program enables developers to build robust, efficient,
+and maintainable lexical analyzers for both programming languages and domain-specific rule engines.
+Code:
+%{
+#include <stdio.h>
+#include <stdlib.h>
+// Definitions of token patterns
+#define INTEGER 1
+#define FLOAT 2
+#define OPERATOR 3
+#define ASSIGN 4
+#define KEYWORD 5
+#define IDENTIFIER 6
+Department of Software Engineering
+50
+%}
+// Macro definitions for reuse
+DIGIT [0-9]
+ID_START [a-zA-Z_]
+ID_CONT [a-zA-Z0-9_]
+IDENTIFIER {ID_START}{ID_CONT}*
+%%
+// Rule Section: Pattern { Action }
+"if"|"else"|"while" { printf("Keyword: '%s'\n", yytext); }
+"+"|"-"|"*"|"/" { printf("Operator: '%s'\n", yytext); }
+"=" { printf("Assignment: '%s'\n", yytext); }
+{DIGIT}+ { printf("Integer: '%s'\n", yytext); }
+{DIGIT}+"."{DIGIT}*|"."{DIGIT}+ { printf("Float: '%s'\n", yytext); }
+{IDENTIFIER} { printf("Identifier: '%s'\n", yytext); }
+[ \t\n] ; // Ignore whitespace
+. { printf("Error: Unknown character '%s'\n", yytext); }
+%%
+// User Code Section
+int yywrap() {
+return 1; // No more files to process
+}
+int main(int argc, char* argv[]) {
+printf("=== Flex Lexical Analyzer ===\n");
+printf("Enter text (Ctrl+D to end):\n");
+yylex(); // Start scanning
+printf("=== Lexical Analysis Complete ===\n");
+return 0;
+}
+Exercise
+Modify a Flex program to count identifiers and keywords.
+Add support for comments ( // and /* */ ).
+Generate a symbol table during scanning.
+Department of Software Engineering
+51
+Department of Software Engineering
+52
+LAB SESSION 12
+Define rules and process user questions using Flex-based
+pattern matching.
+THEORY
+Pattern matching is a fundamental technique in artificial intelligence and natural language processing,
+enabling systems to understand and respond to user input based on predefined templates or rules. One
+powerful tool for implementing pattern matching is Flex (Fast Lexical Analyzer Generator),
+traditionally used in compiler design to tokenize source code. However, its ability to match regular
+expressions efficiently makes it ideal for building rule-based conversational agents, command
+interpreters, or simple chatbots.
+In such applications, user questions or commands are treated as input streams, and Flex scans them line
+by line, matching phrases against a set of predefined patterns. Each pattern is associated with a C action
+— a block of code that executes when the pattern is recognized. This allows the system to simulate
+understanding by triggering appropriate responses based on keywords, sentence structures, or intent
+indicators.
+For example:
+If the user types "What is your name?", a rule with the pattern name|call|called can trigger a response
+like "I'm your AI assistant."
+If the input contains "bye", the system can respond with a farewell and terminate.
+This approach mimics basic natural language understanding (NLU) without requiring complex machine
+learning models. It works well in expert systems, help desks, or educational tools where interaction
+follows predictable patterns.
+The strength of Flex lies in its speed, simplicity, and deterministic behavior. It uses regular expressions
+to define flexible patterns — supporting wildcards, optional parts, and alternatives — making it possible
+to capture variations in user input (e.g., "hi", "hello", "hey").
+Moreover, Flex integrates seamlessly with C programs, allowing developers to embed logic such as:
+Printing responses
+Setting flags
+Calling external functions
+Logging interactions
+While limited compared to modern NLP models, Flex-based systems provide an excellent introduction
+to rule-driven AI, where data inputs trigger specific actions or decisions — a core concept in expert
+systems and reactive programming.
+Procedure:
+This lab demonstrates how to use Flex to build a simple rule-based question processor (chatbot) that
+responds to common user queries. The system will:
+Accept free-form text input from the user
+Match input against patterns for greetings, name inquiries, help requests, and farewells
+Print appropriate responses based on matched rules
+Continue running until the user says goodbye
+The Procedure includes:
+Writing a .l file with three sections: definitions, rules, and user code.
+Defining macros for common word groups (e.g., GREETINGS , BYE_WORDS ) to simplify rule
+writing.
+Creating pattern-action pairs using regular expressions to detect questions or commands.
+Using yytext (the matched text) to provide context-aware responses.
+Department of Software Engineering
+53
+Implementing a loop in main() that reads input via yylex() until termination.
+Handling end-of-input with yywrap() .
+This implementation shows how Flex can be repurposed from lexical analysis to interactive dialogue
+processing, forming the basis for more advanced rule-based expert systems.
+Code:
+%{
+#include <stdio.h>
+#include <string.h>
+// Function to convert string to lowercase (for case-insensitive matching)
+void to_lower(char* str) {
+for (int i = 0; str[i]; i++) {
+if (str[i] >= 'A' && str[i] <= 'Z')
+str[i] = str[i] + ('a' - 'A');
+}
+}
+%}
+// Macro definitions for reusable patterns
+ALPHA [a-zA-Z]
+GREET (?i)(hello|hi|hey|greetings|good\smorning|good\safternoon)
+ASK_NAME (?i)(what.*name|called|call.*you|who.*you)
+HELP (?i)(help|support|what.can.you.do|features)
+BYE (?i)(bye|goodbye|exit|quit|see.you|later)
+QUESTION_MARK [?]
+%%
+// Rule Section: Pattern { Action }
+{GREET}.* {
+printf("Bot: Hello! I'm here to help.\n");
+}
+.*{ASK_NAME}.*{QUESTION_MARK}? {
+printf("Bot: I'm an AI assistant created to answer your questions.\n");
+}
+{HELP}.* {
+printf("Bot: I can answer questions about myself, greet you, and chat!\nType 'bye' to exit.\n");
+}
+{BYE}.* {
+printf("Bot: Goodbye! Have a great day!\n");
+exit(0);
+}
+\n ; // Ignore newlines
+[ \t]+ ; // Ignore whitespace
+. {
+// Convert matched text to lowercase for better feedback
+Department of Software Engineering
+54
+char c = yytext[0];
+printf("Bot: I didn't understand that. Try asking something like 'What is your name?' or say 'bye'.\n");
+}
+%%
+// User Code Section
+int yywrap() {
+return 1; // Indicate no more input
+}
+int main() {
+printf("🠀 Simple AI Assistant (Flex-Based Chatbot)\n");
+printf("Type your questions. Press Ctrl+D to end.\n\n");
+yylex(); // Start processing input
+printf("\nConversation ended.\n");
+return 0;
+}
+Exercises:
+Add patterns to recognize numbers and dates.
+Department of Software Engineering
+55
+Implement a simple chatbot for weather queries.
+Handle case-insensitive matching using Flex options.
+Department of Software Engineering
+56
+LAB SESSION 13
+Implement logic where data inputs trigger specific actions or
+decisions.
+Complex Engineering Activity
+THEORY
+In artificial intelligence and intelligent systems, reactive logic refers to the ability of a program to
+automatically respond to input data by triggering specific actions or decisions. This concept is central
+to rule-based systems, expert systems, automation, robotics, and real-time monitoring applications.
+Such systems operate on the principle of condition-action rules:
+IF a certain condition is met in the input data,
+THEN execute a predefined action or decision.
+For example:
+IF temperature > 30°C, THEN turn on the fan.
+IF bank balance < $100, THEN send a low-balance alert.
+IF motion is detected at night, THEN activate security alarm.
+This model mimics human decision-making and forms the backbone of forward-chaining inference
+engines used in expert systems. The inputs can be sensor readings, user inputs, database entries, or live
+streams. The responses may include:
+ Displaying alerts
+ Controlling devices
+ Updating system states
+ Logging events
+ Making predictions
+The logic is typically implemented using conditional statements ( if-elif-else ), rule sets, or event-driven
+programming models. When scaled, such systems can handle complex workflows involving multiple
+sensors, priorities, and interdependent rules.
+Modern applications include:
+ Smart home automation
+ Industrial control systems
+ Fraud detection in finance
+ Health monitoring devices
+ Chatbots and virtual assistants
+By designing systems where data directly drives behavior, we create responsive, autonomous
+applications that reduce human intervention and improve efficiency.
+This lab focuses on implementing simple yet effective input-driven logic using Python, demonstrating
+how raw data can be evaluated and transformed into intelligent actions.
+Procedure
+Problem Statement
+This lab demonstrates how to implement event-driven decision logic using Python. We simulate a smart
+home monitoring system that reacts to various sensor inputs — such as temperature, motion, and door
+status — by triggering appropriate actions.
+Department of Software Engineering
+57
+The procedure includes:
+ Defining a function that takes sensor data as input.
+ Using conditional ( if-elif-else ) logic to evaluate the data.
+ Triggering actions such as printing alerts, activating devices, or sending notifications.
+ Processing a sequence of simulated sensor readings to observe system behavior.
+ Extending logic with compound conditions (using and , or ) for realistic scenarios.
+The system is modular and can be extended to include more sensors, time-based rules, or integration
+with hardware (e.g., Raspberry Pi GPIO).
+This approach illustrates how simple programming constructs can model intelligent behavior — a
+foundational concept in AI and expert systems.
+Code:
+# Simulate a smart home system that reacts to sensor inputs
+import time
+def evaluate_sensor_input(temperature=None, motion_detected=None, door_open=None,
+light_level=None):
+"""
+Evaluates sensor data and triggers appropriate actions.
+Any parameter can be None if not available.
+"""
+print(f"\n
+📊 Evaluating sensor data:")
+if temperature is not None:
+print(f" Temperature: {temperature}°C")
+if motion_detected is not None:
+print(f" Motion Detected: {motion_detected}")
+if door_open is not None:
+print(f" Door Open: {door_open}")
+if light_level is not None:
+print(f" Light Level: {light_level}")
+# Decision logic based on inputs
+if temperature is not None:
+if temperature > 28:
+print("
+💡 Action: Turning ON air conditioner.")
+elif temperature < 18:
+print("
+💡 Action: Turning ON heater.")
+else:
+print("
+💡 Action: Temperature is comfortable. No action needed.")
+if motion_detected and door_open:
+print("
+🚨 Alert: Motion detected while door is open! Possible intrusion.")
+elif motion_detected and light_level == 'low':
+print("
+💡 Action: Turning ON lights (motion detected in dark).")
+if door_open and temperature is not None and temperature > 30:
+print("
+🔔 Reminder: Door is open in hot weather. Consider closing it to save energy.")
+if not motion_detected and door_open:
+print("
+⚠🠀 Warning: Door is open but no motion — check for security.")
+# Default
+Department of Software Engineering
+58
+if (temperature is None and motion_detected is None
+and door_open is None and light_level is None):
+print("
+❌ No valid input received.")
+# Simulate a sequence of sensor readings over time
+if __name__ == "__main__":
+print("
+🏠 Smart Home Monitoring System Activated\n")
+# Scenario 1: High temperature
+evaluate_sensor_input(temperature=32)
+# Scenario 2: Motion in dark
+evaluate_sensor_input(motion_detected=True, light_level='low')
+# Scenario 3: Door open with motion
+evaluate_sensor_input(motion_detected=True, door_open=True)
+# Scenario 4: Cold night with open door
+evaluate_sensor_input(temperature=10, door_open=True, motion_detected=False)
+# Scenario 5: No issues
+evaluate_sensor_input(temperature=22, motion_detected=False, door_open=False,
+light_level='high')
+print("\n
+✅ System monitoring complete.")
+Exercises:
+ Implement a medical diagnosis system based on symptoms.
+ Use nested conditions to improve decision accuracy.
+ Convert the logic into a function that returns actions.
+Guidelines and Evaluation Criteria Overview
+CLO specidic assessment shall be discussed and announced.
+Submission Details
+To be notified.
+Department of Software Engineering
+59
+NED University of Engineering & Technology
+Department of Software Engineering
+CEA RUBRICS
+Course Code and Title
+Criteria Good
+(2)
+Satisfactory
+(1)
+Not Achieved
+(0) CPA Marks
+Problem
+Identification
+Problem
+Solving Skills
+Implementatio
+n & Debugging
+Deliverable(s)
+Depth of
+Knowledge
+Weighted CLO
+Score
+Remarks and
+Signature
+Department of Software Engineering
+60
+LAB SESSION 14
+Design and deploy a real-time ML application to solve a practical
+problem.
+THEORY
+Designing and deploying a real-time machine learning (ML) application involves transforming a
+trained model into an active system that processes live data and delivers immediate, actionable
+insights. Unlike offline models that analyze historical data, real-time applications operate
+continuously, making predictions or decisions as data arrives — often within milliseconds.
+These applications are essential in domains where timeliness is critical:
+Healthcare: Real-time monitoring of patient vitals to detect anomalies.
+Autonomous systems: Self-driving cars processing camera feeds to avoid obstacles.
+Security: Face or intruder detection in surveillance systems.
+Finance: Fraud detection during transactions.
+Human-computer interaction: Gesture control, emotion recognition, or voice assistants.
+A real-time ML pipeline typically consists of four stages:
+Data Acquisition: Capturing live input from sensors, cameras, microphones, or network streams.
+Preprocessing: Cleaning, normalizing, and transforming raw input into a format suitable for the
+model (e.g., resizing images, noise filtering).
+Model Inference: Running the pre-trained ML model on the processed input to generate
+predictions.
+Action/Feedback: Displaying results, triggering alerts, or controlling devices based on the output.
+The deployment phase ensures the model runs efficiently in its target environment — whether on
+a local computer, edge device (like Raspberry Pi), or cloud server. Tools like TensorFlow Lite,
+ONNX, or OpenCV’s DNN module help optimize models for low-latency inference.
+Crucially, real-time systems must balance accuracy with speed and resource usage. A model may
+be highly accurate but too slow for live video processing. Hence, lightweight architectures (e.g.,
+MobileNet, Haar Cascades, or custom small neural nets) are often preferred.
+Moreover, feedback loops can allow the system to adapt over time, although retraining is usually
+done offline to maintain stability.
+This lab focuses on building a real-time drowsiness detection system using computer vision and a
+rule-based classifier. While advanced versions use deep learning, this implementation uses eye
+aspect ratio (EAR) — a geometric feature derived from facial landmarks — to detect when a
+person’s eyes are closed for prolonged periods, indicating fatigue.
+By combining OpenCV for face and eye detection with simple threshold logic, we create a
+practical, low-resource application that could be used in driver safety systems.
+Procedure:
+This lab demonstrates how to design and deploy a real-time drowsiness detection system using
+computer vision and simple geometric analysis — a practical solution for monitoring driver
+alertness.
+Although this version uses a rule-based approach (not a deep learning model), it follows the same
+structure as a real-time ML pipeline:
+ Data Input: Capture live video from the webcam.
+ Preprocessing: Convert frames to grayscale for efficient processing.
+ Feature Extraction: Use Haar Cascade classifiers to detect the face and eyes.
+ Decision Logic: Monitor eye state (open/closed) over time using the Eye Closure Ratio
+— the proportion of time eyes are not detected (assumed closed).
+Department of Software Engineering
+61
+ Action Trigger: If eyes are undetected for more than a threshold (e.g., 70% of recent
+frames), issue a "Drowsiness Alert!"
+ Real-Time Display: Show camera feed with status overlay (Normal / Warning).
+The system runs in a continuous loop, processes each frame, and updates the alert status
+dynamically. It’s lightweight, requires no model training, and can run on standard laptops or edge
+devices.
+This application exemplifies how even simple ML-inspired logic, when deployed in real time, can
+solve meaningful real-world problems like road safety.
+Code:
+import cv2
+import numpy as np
+import time
+# Initialize video capture
+cap = cv2.VideoCapture(0)
+# Load pre-trained Haar Cascade classifiers
+face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades +
+'haarcascade_frontalface_default.xml')
+eye_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 'haarcascade_eye.xml')
+# Parameters for drowsiness detection
+FRAME_BUFFER_SIZE = 30 # Track eye status over last 30 frames (~1 second at 30 FPS)
+eye_closed_buffer = [True] * FRAME_BUFFER_SIZE # Initialize as closed (safe default)
+alert_cooldown = 0 # Prevent repeated alerts
+print("
+👁🠀 Drowsiness Detection System Started")
+print("Press ESC to exit")
+while True:
+ret, frame = cap.read()
+if not ret:
+break
+# Preprocessing
+gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+gray = cv2.equalizeHist(gray) # Improve contrast
+# Detect face
+faces = face_cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5,
+minSize=(100, 100))
+eye_detected = False
+for (x, y, w, h) in faces:
+cv2.rectangle(frame, (x, y), (x+w, y+h), (255, 0, 0), 2)
+cv2.putText(frame, 'Face', (x, y-10), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 0, 0), 2)
+# Region of interest for eyes
+roi_gray = gray[y:y+h, x:x+w]
+roi_color = frame[y:y+h, x:x+w]
+Department of Software Engineering
+62
+# Detect eyes within the face region
+eyes = eye_cascade.detectMultiScale(roi_gray, scaleFactor=1.1, minNeighbors=3,
+minSize=(30, 30))
+if len(eyes) >= 2:
+eye_detected = True
+for (ex, ey, ew, eh) in eyes:
+cv2.rectangle(roi_color, (ex, ey), (ex+ew, ey+eh), (0, 255, 0), 2)
+cv2.putText(roi_color, 'Eye', (ex, ey-5), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255,
+0), 1)
+# Update rolling buffer
+eye_closed_buffer.pop(0)
+eye_closed_buffer.append(not eye_detected)
+# Calculate percentage of time eyes were not detected
+eye_closure_ratio = sum(eye_closed_buffer) / len(eye_closed_buffer)
+# Decision logic
+if eye_closure_ratio > 0.7: # Eyes not detected in >70% of recent frames
+status = "DROWSINESS ALERT!"
+color = (0, 0, 255) # Red
+if alert_cooldown <= 0:
+print(f"
+🚨 {time.strftime('%H:%M:%S')} - Drowsiness detected! Stay awake!")
+alert_cooldown = 10 # Freeze alert for 10 frames
+else:
+status = "Normal"
+color = (0, 255, 0) # Green
+if alert_cooldown > 0:
+alert_cooldown -= 1
+# Display status on screen
+cv2.putText(frame, f"Status: {status}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, color,
+2)
+cv2.putText(frame, f"Eye Closure: {eye_closure_ratio*100:.1f}%", (10, 60),
+cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 1)
+# Show video feed
+cv2.imshow('Drowsiness Detection', frame)
+# Exit on ESC
+if cv2.waitKey(1) == 27:
+break
+# Cleanup
+cap.release()
+cv2.destroyAllWindows()
+print("
+🛑 Drowsiness Detection System Stopped.")
+Department of Software Engineering
+63
+Exercises:
+Optimize model inference speed using quantization.
+\
+Department of Software Engineering
+64
+Add audio feedback for visual predictions.
+Deploy the app on a Raspberry Pi or mobile device.
+Department of Software Engineering
+65
+LAB SESSION 15
+Final Exam
+OBJECTIVE
+The final lab integrates concepts from previous sessions to develop a comprehensive AI or expert
+system application, demonstrating end-to-end problem-solving, from data to deployment.
+EVALUATION METHOD
+Select a project (e.g., smart chatbot, object classifier, rule-based advisor).
+Design system architecture (input, processing, output).
+Implement core components: data handling, model/rule engine, UI.
+Test functionality and optimize performance.
+Document the system and present results.
+Tasks:
+Demonstrate your application with live input and explain key modules.
+Evaluate accuracy, response time, and usability.
+Propose improvements for scalability and robustness.
+Department of Software Engineering
+66
+NED University of Engineering & Technology
+Department of Software Engineering
+FINAL EXAMS RUBRICS
+Course Code and Title
+Criteria
+Achieved
+(1)
+Not Achieved
+(0) Marks
+Problem
+Identification
+Able to correctly identify the
+problem(s) and all required data
+(input and output)
+Not able to correctly identify the
+problem(s) and all required data (input
+and output).
+Problem
+Solving Skills
+Uses an effective strategy to solve
+the problem(s) and clearly
+identifies the steps
+Uses an ineffective strategy to solve the
+problem(s) and completely misses the
+steps
+Implementatio
+n & Debugging
+Efficient implementation and
+excellent debugging skills.
+Solution works without any error
+Incomplete implementation and
+ineffective debugging skills. Major
+errors in the implementation.
+Deliverable(s) Generates correct and complete
+output.
+Cannot generate the desired output.
+Depth of
+Knowledge
+Thorough grasp of the concepts
+covered in the lab and can apply it
+in real-life situations
+Does not grasp the concepts covered in
+the lab and cannot identify any real-life
+application
+Weighted CLO
+Score
+Remarks and
+Signature

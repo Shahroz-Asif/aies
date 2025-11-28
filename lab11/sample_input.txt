@@ -1,0 +1,11 @@
+int x = 10;
+if (x > 5) {
+    count = count + 1;
+    name = test;
+}
+while (flag) {
+    process();
+}
+for (i = 0; i < 10; i++) {
+    total = total + i;
+}

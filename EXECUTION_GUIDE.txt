@@ -1,0 +1,368 @@
+================================================================================
+AI LAB EXERCISES - EXECUTION GUIDE
+================================================================================
+
+This document provides instructions for executing each lab exercise and 
+capturing output for your report.
+
+================================================================================
+PREREQUISITES
+================================================================================
+
+Install required Python packages:
+    pip install numpy pandas scikit-learn tensorflow opencv-python matplotlib
+    
+    OR if pip is not available:
+    pip3 install numpy pandas scikit-learn tensorflow opencv-python matplotlib
+
+Note: Use 'python3' instead of 'python' if your system doesn't have python alias
+
+For labs requiring webcam:
+    Ensure your system has a working webcam (device 0)
+
+================================================================================
+LAB 1: Logic Gates
+================================================================================
+
+Exercise 1: NAND and NOR Gates
+    Command: python3 lab1/exercise1_nand_nor.py
+    Output: Truth tables for NAND and NOR gates
+    For Report: Copy the console output showing all input combinations
+
+Exercise 2: Half Adder
+    Command: python3 lab1/exercise2_half_adder.py
+    Output: Truth table with Sum and Carry bits
+    For Report: Copy the complete truth table from console
+
+Exercise 3: Multi-Input XOR
+    Command: python3 lab1/exercise3_multi_xor.py
+    Output: XOR results for 3-input combinations (odd parity)
+    For Report: Copy the output showing all 8 test cases
+
+================================================================================
+LAB 2: Neural Networks from Scratch
+================================================================================
+
+Exercise 1: ReLU Network
+    Command: python3 lab2/exercise1_relu_network.py
+    Output: Training loss per 100 epochs and final predictions
+    For Report: Copy the loss progression and final prediction table
+
+Exercise 2: Layer Computation
+    Command: python3 lab2/exercise2_layer_computation.py
+    Output: Layer-by-layer computation values (z and a)
+    For Report: Copy all layer outputs showing forward pass
+
+Exercise 3: Weight Visualization
+    Command: python3 lab2/exercise3_weight_visualization.py
+    Output: Graph saved as weight_visualization.png
+    For Report: Include the generated PNG image showing weight effects
+
+================================================================================
+LAB 3: Data Preprocessing
+================================================================================
+
+Exercise 1: Scaler Comparison
+    Command: python3 lab3/exercise1_scaler_comparison.py
+    Output: Original data and scaled outputs from both scalers
+    For Report: Copy the comparison tables showing mean/std and min/max
+
+Exercise 2: Missing Value Handling
+    Command: python3 lab3/exercise2_missing_values.py
+    Output: Data before/after imputation and scaling
+    For Report: Copy all three data tables (original, imputed, scaled)
+
+Exercise 3: Iris Dataset Preprocessing
+    Command: python3 lab3/exercise3_iris_preprocessing.py
+    Output: Dataset shapes and sample data
+    For Report: Copy the shape information and first 5 scaled samples
+
+================================================================================
+LAB 4: Forward and Backward Propagation
+================================================================================
+
+Exercise 1: ReLU Gradient
+    Command: python3 lab4/exercise1_relu_gradient.py
+    Output: ReLU values and gradients for test inputs
+    For Report: Copy the table showing z, ReLU(z), and gradient values
+
+Exercise 2: Gradient Printing
+    Command: python3 lab4/exercise2_gradient_printing.py
+    Output: Forward pass values and all gradient matrices
+    For Report: Copy forward pass outputs and gradient matrices (dW1, dW2, db1, db2)
+
+Exercise 3: Single Example Backprop
+    Command: python3 lab4/exercise3_single_example_backprop.py
+    Output: Predictions before/after weight update
+    For Report: Copy initial weights, predictions, and updated weights
+
+================================================================================
+LAB 5: TensorFlow Neural Networks
+================================================================================
+
+Exercise 1: Network Architectures
+    Command: python3 lab5/exercise1_architectures.py
+    Output: Test accuracy for different architectures
+    For Report: Copy accuracy results for all 3 architectures
+    Note: This will download MNIST dataset (may take time on first run)
+
+Exercise 2: Dropout Implementation
+    Command: python3 lab5/exercise2_dropout.py
+    Output: Test accuracy with and without dropout
+    For Report: Copy both accuracy values and the difference
+
+Exercise 3: Training Visualization
+    Command: python3 lab5/exercise3_training_plot.py
+    Output: Training progress in console and training_plot.png
+    For Report: Include the generated PNG with accuracy/loss curves
+    Note: Displays live training progress for 15 epochs
+
+================================================================================
+LAB 6: Image Processing (OpenCV)
+================================================================================
+
+Exercise 1: Edge Detection Comparison
+    Command: python3 lab6/exercise1_edge_comparison.py
+    Output: Edge pixel counts and 3 saved images
+    For Report: Copy console output and include all 3 edge detection images
+
+Exercise 2: Canny Threshold Adjustment
+    Command: python3 lab6/exercise2_canny_thresholds.py
+    Output: Edge counts for different thresholds and saved images
+    For Report: Copy the threshold comparison table
+
+Exercise 3: Noise Effect Analysis
+    Command: python3 lab6/exercise3_noise_effect.py
+    Output: Edge counts before/after noise and saved images
+    For Report: Copy comparison results and include noisy image examples
+
+================================================================================
+LAB 7: Real-Time Computer Vision
+================================================================================
+
+IMPORTANT: These exercises require a working webcam
+
+Exercise 1: Contour Detection
+    Command: python3 lab7/exercise1_contour_detection.py
+    Output: Real-time video with contours drawn on moving objects
+    For Report: Take screenshots showing contours on detected motion
+    Exit: Press ESC key
+
+Exercise 2: Color Filtering (Red Objects)
+    Command: python3 lab7/exercise2_color_filtering.py
+    Output: Two windows - original and red-filtered view
+    For Report: Take screenshots showing detected red objects
+    Exit: Press ESC key
+
+Exercise 3: Feature Counting
+    Command: python3 lab7/exercise3_feature_counting.py
+    Output: Video with keypoint visualization and feature counts
+    For Report: Take screenshots showing feature counts and keypoints
+    Exit: Press ESC key
+
+================================================================================
+CAPTURING OUTPUT FOR REPORT
+================================================================================
+
+1. Console Output:
+   - Run the command in terminal
+   - Select and copy the text output
+   - Paste into your report document
+
+2. Images:
+   - For saved images: Include the PNG files from lab folders
+   - For live webcam: Use screenshot tool while program is running
+
+3. Organizing Your Report:
+   - Create a section for each lab
+   - Include subsections for each exercise
+   - Add: Code snippet (if required), execution command, output, and analysis
+
+================================================================================
+LAB 9: Computer Vision Application - Face/Object Detection
+================================================================================
+
+IMPORTANT: These exercises require a working webcam
+
+Exercise 1: Detect Eyes and Smiles
+    Command: python3 lab9/exercise1_eyes_smile_detection.py
+    Output: Real-time video with face, eye, and smile detection
+    For Report: Take screenshots showing all detected features
+    Exit: Press ESC key
+
+Exercise 2: Count Faces Per Frame
+    Command: python3 lab9/exercise2_count_faces.py
+    Output: Video with face count display
+    For Report: Take screenshots with different numbers of faces
+    Exit: Press ESC key
+
+Exercise 3: Save Detected Faces
+    Command: python3 lab9/exercise3_save_faces.py
+    Output: Cropped face images saved to lab9/detected_faces/
+    For Report: Include saved face images and mention total count
+    Exit: Press ESC key
+    Note: Press 's' key to save detected faces
+
+================================================================================
+LAB 10: Frame-Based Knowledge Representation
+================================================================================
+
+Exercise 1: Animal Frame System
+    Command: python3 lab10/exercise1_animal_frames.py
+    Output: Descriptions of animals using inheritance
+    For Report: Copy the output showing inherited properties
+
+Exercise 2: Procedural Attachments (Speed Computation)
+    Command: python3 lab10/exercise2_procedural_attachments.py
+    Output: Animal speed calculations and hunting time
+    For Report: Copy the speed computations and method results
+
+Exercise 3: Multiple Inheritance
+    Command: python3 lab10/exercise3_multiple_inheritance.py
+    Output: Amphibious vehicle with properties from multiple parents
+    For Report: Copy the output showing inherited features from both classes
+
+================================================================================
+LAB 11: Flex-Based Lexical Analysis (C/Flex)
+================================================================================
+
+IMPORTANT: Requires Flex and GCC to be installed
+
+First-time setup:
+    Command: ./compile_flex.sh
+    This compiles all .l files into executables
+
+Exercise 1: Count Identifiers and Keywords
+    Command: cd lab11 && ./exercise1_count_tokens < sample_input.txt
+    Alternative: cd lab11 && ./exercise1_count_tokens
+                 (then type code manually, press Ctrl+D when done)
+    Output: Count of keywords and identifiers found
+    For Report: Copy the token counts and lists
+
+Exercise 2: Comment Support
+    Command: cd lab11 && ./exercise2_comment_support < sample_input.txt
+    Output: Comment detection with line numbers
+    For Report: Copy the comment analysis results
+
+Exercise 3: Symbol Table Generation
+    Command: cd lab11 && ./exercise3_symbol_table < sample_input.txt
+    Output: Symbol table with types
+    For Report: Copy the complete symbol table
+
+================================================================================
+LAB 12: Pattern Matching with Flex (C/Flex)
+================================================================================
+
+IMPORTANT: Requires Flex and GCC to be installed
+
+First-time setup (if not already done):
+    Command: ./compile_flex.sh
+
+Exercise 1: Numbers and Dates Pattern
+    Command: cd lab12 && ./exercise1_numbers_dates
+    Output: Detected numbers and dates from text
+    For Report: Copy the pattern matching results
+    Note: Type text with dates and numbers, press Ctrl+D when done
+
+Exercise 2: Weather Chatbot
+    Command: cd lab12 && ./exercise2_weather_chatbot < sample_input.txt
+    Alternative: cd lab12 && ./exercise2_weather_chatbot
+                 (type queries interactively)
+    Output: Chatbot conversation with weather queries
+    For Report: Copy the conversation showing pattern-based responses
+
+Exercise 3: Case-Insensitive Matching
+    Command: cd lab12 && ./exercise3_case_insensitive
+    Output: Pattern matches regardless of case
+    For Report: Copy the results showing case-insensitive matches
+
+================================================================================
+LAB 13: Input-Driven Decision Logic
+================================================================================
+
+Exercise 1: Medical Diagnosis System
+    Command: python3 lab13/exercise1_medical_diagnosis.py
+    Output: Diagnoses based on symptoms
+    For Report: Copy diagnosis results for different symptom combinations
+
+Exercise 2: Nested Conditions
+    Command: python3 lab13/exercise2_nested_conditions.py
+    Output: Risk assessments with age and medical history
+    For Report: Copy risk levels and recommendations for all cases
+
+Exercise 3: Function Returning Actions
+    Command: python3 lab13/exercise3_function_actions.py
+    Output: Smart home control actions based on sensor data
+    For Report: Copy the action lists for each scenario
+
+================================================================================
+LAB 14: Real-Time ML Application Deployment
+================================================================================
+
+IMPORTANT: These exercises require a working webcam
+
+Exercise 1: Optimized Inference
+    Command: python3 lab14/exercise1_optimized_inference.py
+    Output: Face detection with FPS and performance metrics
+    For Report: Take screenshots showing FPS and detection times
+    Exit: Press ESC key
+
+Exercise 2: Audio Feedback
+    Command: python3 lab14/exercise2_audio_feedback.py
+    Output: Face detection with audio alerts
+    For Report: Describe the audio alerts and capture screenshots
+    Exit: Press ESC key
+    Note: Audio may not work on all systems
+
+Exercise 3: Deployment Guide
+    Command: python3 lab14/exercise3_deployment_guide.py
+    Output: Comprehensive deployment instructions
+    For Report: Include key deployment options and optimization tips
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Issue: "ModuleNotFoundError"
+    Solution: Install missing package using pip3
+
+Issue: "Cannot open camera" (Labs 7, 9, 14)
+    Solution: Check webcam connection, try different camera index in code
+
+Issue: "MNIST download fails" (Lab 5)
+    Solution: Check internet connection, retry the command
+
+Issue: "No display" error on remote server
+    Solution: Labs requiring display must run locally or use X11 forwarding
+
+Issue: "Audio not working" (Lab 14 Exercise 2)
+    Solution: Check system audio, may need to install audio libraries
+
+Issue: "Symbol table incomplete" (Lab 11)
+    Solution: This is a simplified implementation for educational purposes
+
+Issue: "flex: command not found" (Labs 11-12)
+    Solution: Install flex: sudo apt install flex (Linux) or brew install flex (Mac)
+
+Issue: "Cannot find -lfl" during compilation
+    Solution: Install flex library or try -ll flag (handled automatically by compile_flex.sh)
+
+================================================================================
+UTILITY SCRIPTS
+================================================================================
+
+compile_flex.sh
+    Compiles all Flex (.l) files in lab11 and lab12 into executables
+    Command: ./compile_flex.sh
+
+invert_colors.sh
+    Inverts colors of all PNG images in lab directories using 'convert'
+    Command: ./invert_colors.sh
+
+generate_screenshots.sh
+    Generates screenshots of Python script outputs using 'termshot' and 'magick'
+    Command: ./generate_screenshots.sh
+
+================================================================================
+END OF EXECUTION GUIDE
+================================================================================

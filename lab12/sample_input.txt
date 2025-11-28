@@ -1,0 +1,6 @@
+What's the weather today?
+Is it going to rain?
+Tell me the temperature
+What's the forecast?
+Hello
+bye
